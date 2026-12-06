@@ -273,13 +273,4 @@ No PowerShell (Windows), a partir da pasta `C:\Users\Adm\padaria`:
 
 ---
 
-## 10. Pontos de Atenção e Melhorias Identificadas no Código
-
-Durante a análise do código-fonte atual, foram observados os seguintes pontos técnicos:
-
-1. **Campo `Pedido.status`:** em [models.py](produtos/models.py#L21), `status = models.CharField(max_length=10)` não possui `default` nem `blank=True`, e a view `fazer_pedido` em [views.py](produtos/views.py#L42-L48) não passa `status` ao chamar `Pedido.objects.create(...)` (resultando em string vazia `''` no SQLite, o que pode impedir edição/salvamento no Admin sem preencher manualmente o campo). Definir `default='Pendente'` e `choices` é recomendável.
-2. **Localização (`settings.py`):** as páginas estão em português (`pt-br`), mas `LANGUAGE_CODE` está como `'en-us'` e `TIME_ZONE` como `'UTC'` em [settings.py](config/settings.py#L106-L108). Alterar para `'pt-br'` e `'America/Sao_Paulo'` alinharia mensagens de erro, formatação numérica e datas.
-3. **Segurança para produção (`settings.py`):** `SECRET_KEY` está exposta no código e `DEBUG = True` com `ALLOWED_HOSTS = []`. Antes de qualquer deploy, essas configurações devem ser movidas para variáveis de ambiente.
-4. **Importações redundantes em `views.py`:** [views.py](produtos/views.py#L1-L13) importa `Model` (não utilizado) e reimporta `render`, `Produto` e `Pedido` na linha 12-13.
-5. **Testes automatizados:** [tests.py](produtos/tests.py) ainda não contém testes unitários ou de integração para modelos e views.
-6. **Arquivo legado:** [catalogo_backup.html](produtos/templates/produtos/catalogo_backup.html) não é utilizado pelas views e pode ser removido ou movido caso não seja mais necessário.
+ 
