@@ -1,0 +1,16 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Arquivos Python
+__pycache__/
+*.py[cod]
+
+# Banco de dados local
+db.sqlite3
+
+# Arquivos de configuração sensíveis
+.env
+
+# Configurações do PyCharm
+.idea/

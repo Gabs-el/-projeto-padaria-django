@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Confirmado</title>
+
+    <link rel="stylesheet" href="{% static 'produtos/style.css' %}">
+</head>
+
+<body>
+
+    <header class="cabecalho-pedido">
+        <h1>Padaria Artesanal</h1>
+        <p>Obrigado pela preferência!</p>
+    </header>
+
+    <main class="area-pedido">
+
+        <div class="confirmacao-card">
+
+            <div class="icone-sucesso">✓</div>
+
+            <h2>Pedido realizado!</h2>
+
+            <p class="descricao-formulario">
+                Seu pedido foi registrado com sucesso.
+            </p>
+
+            <div class="resumo-pedido">
+                <h3>Resumo do pedido</h3>
+
+                <p>Pedido nº: {{ pedido.id }}</p>
+                <p>Produto: {{ pedido.produto.nome }}</p>
+                <p>Quantidade: {{ pedido.quantidade }}</p>
+                <p>Preço unitário: R$ {{ pedido.produto.preco }}</p>
+                <p>Horário de retirada: {{ pedido.horario_retirada }}</p>
+                <p>Status: {{ pedido.get_status_display }}</p>
+
+                <div class="total-pedido">
+                    Total: R$ {{ pedido.total }}
+                </div>
+            </div>
+
+            <a href="{% url 'catalogo' %}" class="botao-pedido">
+                Voltar ao catálogo
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

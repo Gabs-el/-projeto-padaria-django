@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo da Padaria</title>
+
+    <link rel="stylesheet" href="{% static 'produtos/style.css' %}">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <h1>Padaria Pão Doce</h1>
+        <p>Produtos fresquinhos todos os dias!</p>
+        <a href="{% url 'fazer_pedido' %}">Fazer um pedido</a>
+    </header>
+
+    <main class="catalogo">
+
+        <h2>Nossos produtos</h2>
+
+        <div class="lista-produtos">
+
+            {% for produto in produtos %}
+
+                <div class="card-produto">
+                    <h3>{{ produto.nome }}</h3>
+
+                    <p>{{ produto.descricao }}</p>
+
+                    <strong>R$ {{ produto.preco }}</strong>
+                </div>
+
+            {% empty %}
+
+                <p>Nenhum produto disponível.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

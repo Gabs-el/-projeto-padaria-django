@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Catálogo da Padaria</title>
+
+    <link rel="stylesheet" href="{% static 'produtos/style.css' %}">
+
+</head>
+
+<body>
+    <h1>Produtos da Padaria</h1>
+
+    <a href="{% url 'fazer_pedido' %}">Fazer um pedido</a>
+
+    {% for produto in produtos %}
+        <h2>{{ produto.nome }}</h2>
+        <p>{{ produto.descricao }}</p>
+        <p>R$ {{ produto.preco }}</p>
+    {% empty %}
+        <p>Nenhum produto disponível.</p>
+    {% endfor %}
+
+
+
+</body>
+</html>
